@@ -1,0 +1,155 @@
+/* Variables */
+:root {
+  --tamano-pica: 120px;     
+  --color-pica: #111111;       
+}
+
+/* Flexbox para hacer el tablero responsive de las cartas y se adapten */
+body {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    height: 100vh;
+}
+
+/* Todas las letras A tendran el mismo estilo */
+p {
+    margin: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Estilos del diamante */
+.diamond {
+    width: 50%;
+    margin: 80px auto;
+    height: 150px;
+    transform: rotate(45deg);
+    background-color: red;
+}
+
+/* Estilos del corazon */
+.heart {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background-color: red;
+    transform: rotate(-45deg);
+    margin: 100px auto;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 120px; 
+    height: 120px;
+    background-color: red;
+    border-radius: 50%;  
+}
+
+.heart::before {
+    top: -65px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 65px;
+}
+
+/* Contenedor del trebol */
+.clover-container {
+    margin: 80px auto;
+    position: relative;
+    width: 160px;
+    height: 160px;
+}
+
+/* Estilizacion de las hojas */
+.leaf {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-color: black;
+    border-radius: 50%;
+}
+
+.leaf-top {
+    top: 10px;
+    left: 40px;
+}
+
+.leaf-left {
+    top: 55px;
+    left: 10px;
+}
+
+.leaf-right {
+    top: 55px;
+    right: 10px;
+}
+
+/* Estilizacion del tallo */
+.stem {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 50px solid #000000;
+    border-radius: 0 0 4px 4px;
+    z-index: -1;
+}
+
+/* Estilizacion de la carta */
+.card {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 50px;
+    display:block;
+    border: 1px solid black;
+    height: 400px;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 10px 8px 5px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.rotate-el {
+    transform: rotate(180deg);
+}
+
+/* Estructura base de la pica (Tu diseño original) */
+.pica {
+    margin: 100px auto;
+    width: var(--tamano-pica);
+    height: var(--tamano-pica);    
+    background-color: var(--color-pica);
+    transform: rotate(-45deg); 
+    border-radius: 0 0 0 50% / 0 0 0 50%;
+}
+
+/* El tallo o pie de la pica */
+.pica .stem-pica {
+    width: calc(var(--tamano-pica) * 0.2);
+    height: calc(var(--tamano-pica) * 0.5);
+    background-color: var(--color-pica);
+    position: absolute;
+    bottom: calc(var(--tamano-pica) * -0.25);
+    left: calc(var(--tamano-pica) * -0.10);
+    transform: rotate(45deg);
+    clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+    border-radius: 4px;
+}
+
+/* Efecto de las cartas */
+.card:hover {
+    transform: scale(1.05);
+}
